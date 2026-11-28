@@ -16,7 +16,10 @@ export function DevStats() {
     if (!statsRequested()) return;
     devStats.enabled = true;
     devStats.canvasMounts++;
-    const onLost = () => devStats.contextLosses++;
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      devStats.contextLosses++;
+    };
     gl.domElement.addEventListener('webglcontextlost', onLost);
     window.__BUDDH_DEV__ = { setQuality: (q) => useGameStore.getState().setSettings({ quality: q }) };
     // renderer.render() resets the counters on every call, and the composer renders several passes per frame.

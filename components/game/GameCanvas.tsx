@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect, useRef } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { QUALITY_PRESETS } from '@/lib/game/performance';
+import { QUALITY_PRESETS, isMobileDevice } from '@/lib/game/performance';
 import { useGameStore } from '@/lib/game/store';
 import { Track } from './Track';
 import { TrackProps } from './TrackProps';
@@ -26,12 +26,37 @@ import { DriverNametags } from './car/DriverNametags';
 function PrewarmScene() {
   const { gl, scene, camera } = useThree();
   useEffect(() => {
+    if (isMobileDevice()) return;
     try {
       gl.compile(scene, camera);
     } catch (err) {
       console.debug('Shader prewarm skipped or deferred', err);
     }
   }, [gl, scene, camera]);
+  return null;
+}
+
+/** Handles webglcontextlost to prevent the browser from destroying the context permanently on mobile. */
+function WebGLContextGuard() {
+  const gl = useThree((s) => s.gl);
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const handleLost = (e: Event) => {
+      e.preventDefault();
+      console.warn('[GameCanvas] WebGL context lost: prevented default to allow recovery');
+    };
+    const handleRestored = () => {
+      console.info('[GameCanvas] WebGL context restored');
+      gl.toneMapping = THREE.ACESFilmicToneMapping;
+      gl.toneMappingExposure = 1.1;
+    };
+    canvas.addEventListener('webglcontextlost', handleLost, false);
+    canvas.addEventListener('webglcontextrestored', handleRestored, false);
+    return () => {
+      canvas.removeEventListener('webglcontextlost', handleLost);
+      canvas.removeEventListener('webglcontextrestored', handleRestored);
+    };
+  }, [gl]);
   return null;
 }
 
@@ -48,8 +73,14 @@ export function GameCanvas() {
   // <AdaptiveQuality/> and tiers (shadows, particles, foliage, post) react through the store. Only the initial
   // resolution is read here; MSAA is off at every tier (SMAA runs inside the composer; LOW has no AA by design),
   // and PostFX switches renderer tone mapping off while its composer is mounted.
-  const initialDpr = useRef(QUALITY_PRESETS[useGameStore.getState().quality].pixelRatio).current;
-  const shadows = QUALITY_PRESETS[useGameStore((s) => s.quality)].shadows;
+  const isMobile = isMobileDevice();
+  const currentQuality = useGameStore.getState().quality;
+  const initialDpr = useRef(
+    isMobile
+      ? Math.min(QUALITY_PRESETS[currentQuality].pixelRatio, 0.85)
+      : QUALITY_PRESETS[currentQuality].pixelRatio
+  ).current;
+  const shadows = isMobile ? false : QUALITY_PRESETS[useGameStore((s) => s.quality)].shadows;
 
   return (
     <div className="relative w-full h-full select-none overflow-hidden bg-slate-900">
@@ -86,6 +117,7 @@ export function GameCanvas() {
         <AdaptiveQuality />
         <DevStats />
         <AudioBridge />
+        <WebGLContextGuard />
       </Canvas>
     </div>
   );

@@ -15,7 +15,7 @@ import { ToneMappingMode, type VignetteEffect } from 'postprocessing';
 import * as THREE from 'three';
 import { useGameStore } from '@/lib/game/store';
 import { world } from '@/lib/game/sim/world';
-import { QUALITY_PRESETS } from '@/lib/game/performance';
+import { QUALITY_PRESETS, isMobileDevice } from '@/lib/game/performance';
 import type { TimeOfDay, WeatherType } from '@/lib/game/constants';
 
 interface Grade {
@@ -52,15 +52,16 @@ export function PostFX() {
   const tod = useGameStore((s) => s.settings.timeOfDay);
   const gl = useThree((s) => s.gl);
   const vignette = useRef<VignetteEffect>(null);
+  const isMobile = useMemo(() => isMobileDevice(), []);
 
   useEffect(() => {
-    if (tier === 'off') return;
+    if (tier === 'off' || isMobile) return;
     const prev = gl.toneMapping;
     gl.toneMapping = THREE.NoToneMapping;
     return () => {
       gl.toneMapping = prev;
     };
-  }, [gl, tier]);
+  }, [gl, tier, isMobile]);
 
   // Speed vignette: a gentle tunnel above ~250 km/h. Mutates the effect directly, no React work.
   useFrame((_, dt) => {
@@ -81,11 +82,11 @@ export function PostFX() {
     return weather === 'rain' ? { ...b, intensity: b.intensity * 1.15 } : b;
   }, [tod, weather]);
 
-  if (tier === 'off') return null;
+  if (tier === 'off' || isMobile) return null;
   const full = tier === 'full';
 
   return (
-    <EffectComposer multisampling={0} enableNormalPass={false} frameBufferType={THREE.HalfFloatType}>
+    <EffectComposer multisampling={0} enableNormalPass={false}>
       <Bloom
         mipmapBlur
         levels={5}
