@@ -14,6 +14,7 @@ import {
 } from './gameState';
 import { world } from './sim/world';
 import { controls } from './controls';
+import { detectInitialQuality } from './performance';
 
 export interface Records {
   /** Best lap per track+mode+weather key, e.g. "buddh:timetrial:sunny" (see records.ts). */
@@ -124,7 +125,7 @@ export const useGameStore = create<GameStore>()(
       hud: EMPTY_HUD,
       results: null,
       toasts: [],
-      quality: 'HIGH',
+      quality: detectInitialQuality(),
       telemetryOpen: DEFAULT_SETTINGS.showTelemetry,
       sessionId: 0,
       replayActive: false,

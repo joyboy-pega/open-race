@@ -4,7 +4,9 @@ import {
   GOVERNOR,
   PerformanceGovernor,
   QUALITY_PRESETS,
+  detectInitialQuality,
   dprFor,
+  isMobileDevice,
   migrateLegacyQualityKey,
 } from './performance';
 
@@ -126,5 +128,24 @@ describe('migrateLegacyQualityKey', () => {
     expect(migrateLegacyQualityKey(fake(null).api)).toBeNull();
     const boom = { getItem: () => { throw new Error('denied'); }, removeItem: () => {} };
     expect(migrateLegacyQualityKey(boom)).toBeNull();
+  });
+});
+
+describe('detectInitialQuality and isMobileDevice', () => {
+  it('detects mobile user agents and returns LOW quality', () => {
+    const originalUA = navigator.userAgent;
+    try {
+      Object.defineProperty(navigator, 'userAgent', {
+        value: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+        configurable: true,
+      });
+      expect(isMobileDevice()).toBe(true);
+      expect(detectInitialQuality()).toBe('LOW');
+    } finally {
+      Object.defineProperty(navigator, 'userAgent', {
+        value: originalUA,
+        configurable: true,
+      });
+    }
   });
 });

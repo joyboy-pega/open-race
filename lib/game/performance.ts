@@ -90,13 +90,23 @@ export const GOVERNOR = {
   flipWindowMs: 60000,
 };
 
-/** Device-based starting tier (the old constructor logic, now side-effect free). */
+/** Reliable mobile device detection checking userAgent, maxTouchPoints, and coarse pointer. */
+export function isMobileDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isMobileUA = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+  const hasTouch = typeof window !== 'undefined' && ('ontouchstart' in window || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0));
+  const isCoarse = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  return Boolean(isMobileUA || (hasTouch && isCoarse));
+}
+
+/** Device-based starting tier (the old constructor logic, now side-effect free). Mobile defaults to LOW to guarantee 60fps. */
 export function detectInitialQuality(): QualityLevel {
+  if (isMobileDevice()) return 'LOW';
   if (typeof window === 'undefined') return 'MEDIUM';
-  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
   const cores = navigator.hardwareConcurrency || 4;
-  return isMobile || (mem && mem <= 4) || cores <= 4 ? 'MEDIUM' : 'HIGH';
+  return (mem && mem <= 4) || cores <= 4 ? 'MEDIUM' : 'HIGH';
 }
 
 const LEGACY_QUALITY_KEY = 'formula_v_quality';
