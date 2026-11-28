@@ -4,7 +4,7 @@ import React, { useEffect, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGameStore } from '@/lib/game/store';
 import { world } from '@/lib/game/sim/world';
-import { QUALITY_PRESETS } from '@/lib/game/performance';
+import { QUALITY_PRESETS, isMobileDevice } from '@/lib/game/performance';
 import { getFxEnv } from '@/lib/game/fx/env';
 import { addCameraShake } from '@/lib/game/fx/shake';
 import { CarFx } from './fx/CarFx';
@@ -21,14 +21,21 @@ export function Effects() {
   const perf = QUALITY_PRESETS[useGameStore((s) => s.quality)];
   const env = useMemo(() => getFxEnv(weather, timeOfDay), [weather, timeOfDay]);
 
+  const isMobile = useMemo(() => isMobileDevice(), []);
+
   const carFx = useMemo(
-    () => new CarFx(perf.particleDensity, perf.skidSegments),
-    [perf.particleDensity, perf.skidSegments],
+    () =>
+      new CarFx(
+        isMobile ? Math.min(perf.particleDensity, 0.35) : perf.particleDensity,
+        isMobile ? Math.min(perf.skidSegments, 1200) : perf.skidSegments,
+      ),
+    [perf.particleDensity, perf.skidSegments, isMobile],
   );
   const precip = useMemo(() => {
     if (weather !== 'rain' && weather !== 'snow') return null;
-    return new WeatherParticles(weather, Math.round(perf.weatherParticles * (weather === 'snow' ? 0.8 : 1)));
-  }, [weather, perf.weatherParticles]);
+    const maxParticles = isMobile ? Math.min(perf.weatherParticles, 800) : perf.weatherParticles;
+    return new WeatherParticles(weather, Math.round(maxParticles * (weather === 'snow' ? 0.8 : 1)));
+  }, [weather, perf.weatherParticles, isMobile]);
 
   useEffect(() => () => carFx.dispose(), [carFx]);
   useEffect(() => () => precip?.dispose(), [precip]);

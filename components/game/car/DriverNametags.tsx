@@ -8,6 +8,7 @@ import { world } from '@/lib/game/sim/world';
 import { surfaceHeight, surfaceIndex } from '@/lib/game/track/surface';
 import { renderPose, type Pose } from '@/lib/game/sim/interp';
 import { useGameStore } from '@/lib/game/store';
+import { isMobileDevice } from '@/lib/game/performance';
 
 interface TagData {
   id: number;
@@ -57,8 +58,8 @@ export function DriverNametags() {
   const prevTagsRef = useRef<TagData[]>([]);
 
   useFrame((state) => {
-    // Low quality tier sheds 3D HTML projection overhead for maximum FPS
-    if (quality === 'LOW') {
+    // Low quality tier and mobile devices shed 3D HTML projection overhead for maximum FPS
+    if (quality === 'LOW' || isMobileDevice()) {
       if (visibleTags.length > 0) {
         prevTagsRef.current = [];
         setVisibleTags([]);
@@ -152,7 +153,7 @@ export function DriverNametags() {
     }
   });
 
-  if (visibleTags.length === 0 || quality === 'LOW') return null;
+  if (visibleTags.length === 0 || quality === 'LOW' || isMobileDevice()) return null;
 
   return (
     <group name="driver-nametags">

@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useThree } from '@react-three/fiber';
 import { PerformanceMonitor, type PerformanceMonitorApi } from '@react-three/drei';
 import * as THREE from 'three';
-import { GOVERNOR, QUALITY_PRESETS, dprFor, performanceGovernor } from '@/lib/game/performance';
+import { GOVERNOR, QUALITY_PRESETS, dprFor, isMobileDevice, performanceGovernor } from '@/lib/game/performance';
 import { useGameStore } from '@/lib/game/store';
 
 /**
@@ -23,7 +23,9 @@ export function AdaptiveQuality() {
 
   // Tier or mode changed: apply that tier's resolution.
   useEffect(() => {
-    setDpr(dprFor(quality, auto ? factor.current : 1));
+    const isMobile = isMobileDevice();
+    const dpr = dprFor(quality, auto ? factor.current : 1);
+    setDpr(isMobile ? Math.min(dpr, 0.85) : dpr);
   }, [quality, auto, setDpr]);
 
   // Tier changed (not on mount): rebuild only what the change invalidates, instead of remounting the Canvas.
@@ -77,7 +79,11 @@ export function AdaptiveQuality() {
       }}
       onChange={(api: PerformanceMonitorApi) => {
         factor.current = api.factor;
-        if (!performanceGovernor.isLocked()) setDpr(dprFor(useGameStore.getState().quality, api.factor));
+        if (!performanceGovernor.isLocked()) {
+          const isMobile = isMobileDevice();
+          const dpr = dprFor(useGameStore.getState().quality, api.factor);
+          setDpr(isMobile ? Math.min(dpr, 0.85) : dpr);
+        }
       }}
     />
   );

@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { useGameStore } from '@/lib/game/store';
 import { world } from '@/lib/game/sim/world';
 import { track } from '@/lib/game/track';
-import { QUALITY_PRESETS } from '@/lib/game/performance';
+import { QUALITY_PRESETS, isMobileDevice } from '@/lib/game/performance';
 import { useLighting, rotateSunByAzimuth, type Lighting } from '@/lib/game/visuals/lighting';
 import { SkyDome } from './world/SkyDome';
 
@@ -19,7 +19,7 @@ function Ibl({ L }: { L: Lighting }) {
   return (
     <DreiEnvironment
       key={`${L.tod}-${L.weather}`}
-      resolution={256}
+      resolution={isMobileDevice() ? 128 : 256}
       frames={1}
       environmentIntensity={L.envIntensity}
     >
