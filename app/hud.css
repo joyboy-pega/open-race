@@ -991,10 +991,7 @@
 .mc {
   display: block;
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 0;
+  inset: 0;
   z-index: 35;
   pointer-events: none;
   touch-action: none;
@@ -1004,6 +1001,15 @@
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
+}
+.mc-top-left {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 36;
 }
 .mc-left {
   position: absolute;

@@ -52,34 +52,51 @@ export function MobileControls() {
 
   return (
     <div className="mc" aria-label="Touch driving controls">
-      {/* Left: Utility row (Camera & Drift) + Steering Pad */}
+      {/* Top Left: Camera View Switcher */}
+      <div className="mc-top-left">
+        <button
+          type="button"
+          {...bindControl('cameraCycleRequested')}
+          className={`mc-btn mc-small flex items-center justify-center gap-1 ${activeControls['cameraCycleRequested'] ? 'on' : ''}`}
+          aria-label="Cycle Camera View"
+          title="Cycle Camera View (C)"
+          style={{
+            borderColor: 'rgba(255, 255, 255, 0.35)',
+            color: '#ffffff',
+          }}
+        >
+          <PixelCamera size={11} /> CAM
+        </button>
+      </div>
+
+      {/* Left: Hybrid Systems (ERS & DRS) + Steering Pad */}
       <div className="mc-left">
         <div className="mc-aux">
           <button
             type="button"
-            {...bindControl('cameraCycleRequested')}
-            className={`mc-btn mc-small flex items-center justify-center gap-1 ${activeControls['cameraCycleRequested'] ? 'on' : ''}`}
-            aria-label="Cycle Camera View"
-            title="Cycle Camera View (C)"
+            {...bindControl('ersBoost')}
+            className={`mc-btn mc-small flex items-center justify-center gap-1 ${activeControls['ersBoost'] ? 'on' : ''}`}
+            aria-label="Deploy ERS Electric Boost"
+            title="Deploy ERS Electric Boost"
             style={{
-              borderColor: 'rgba(255, 255, 255, 0.35)',
-              color: '#ffffff',
+              borderColor: 'var(--purple, #b36bff)',
+              color: activeControls['ersBoost'] ? '#000' : 'var(--purple, #b36bff)',
             }}
           >
-            <PixelCamera size={11} /> CAM
+            <PixelBolt size={11} /> ERS
           </button>
           <button
             type="button"
-            {...bindControl('handbrake')}
-            className={`mc-btn mc-small ${activeControls['handbrake'] ? 'on' : ''}`}
-            aria-label="Handbrake Drift"
-            title="Handbrake Drift"
+            {...bindControl('drsToggleRequested')}
+            className={`mc-btn mc-small flex items-center justify-center gap-1 ${activeControls['drsToggleRequested'] ? 'on' : ''}`}
+            aria-label="Toggle DRS Flap"
+            title="Toggle DRS Flap"
             style={{
-              borderColor: 'var(--orange, #ff6b1a)',
-              color: activeControls['handbrake'] ? '#000' : 'var(--orange, #ff6b1a)',
+              borderColor: 'var(--green, #00d26a)',
+              color: activeControls['drsToggleRequested'] ? '#000' : 'var(--green, #00d26a)',
             }}
           >
-            DRIFT
+            <PixelDot size={7} /> DRS
           </button>
         </div>
 
@@ -107,34 +124,21 @@ export function MobileControls() {
         </div>
       </div>
 
-      {/* Right: Hybrid Systems (DRS & ERS Boost) + Matched Full-Height Pedals */}
+      {/* Right: Drift Handbrake + Matched Full-Height Pedals */}
       <div className="mc-right">
         <div className="mc-aux">
           <button
             type="button"
-            {...bindControl('ersBoost')}
-            className={`mc-btn mc-small flex items-center justify-center gap-1 ${activeControls['ersBoost'] ? 'on' : ''}`}
-            aria-label="Deploy ERS Electric Boost"
-            title="Deploy ERS Electric Boost"
+            {...bindControl('handbrake')}
+            className={`mc-btn mc-small ${activeControls['handbrake'] ? 'on' : ''}`}
+            aria-label="Handbrake Drift"
+            title="Handbrake Drift"
             style={{
-              borderColor: 'var(--purple, #b36bff)',
-              color: activeControls['ersBoost'] ? '#000' : 'var(--purple, #b36bff)',
+              borderColor: 'var(--orange, #ff6b1a)',
+              color: activeControls['handbrake'] ? '#000' : 'var(--orange, #ff6b1a)',
             }}
           >
-            <PixelBolt size={11} /> ERS
-          </button>
-          <button
-            type="button"
-            {...bindControl('drsToggleRequested')}
-            className={`mc-btn mc-small flex items-center justify-center gap-1 ${activeControls['drsToggleRequested'] ? 'on' : ''}`}
-            aria-label="Toggle DRS Flap"
-            title="Toggle DRS Flap"
-            style={{
-              borderColor: 'var(--green, #00d26a)',
-              color: activeControls['drsToggleRequested'] ? '#000' : 'var(--green, #00d26a)',
-            }}
-          >
-            <PixelDot size={7} /> DRS
+            DRIFT
           </button>
         </div>
 
