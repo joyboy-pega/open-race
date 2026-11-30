@@ -1,4 +1,4 @@
-# Open Race (Buddh GP)
+# Open Race
 
 🎮 **Play live:** [open-race.pages.dev](https://open-race.pages.dev)
 
