@@ -46,7 +46,7 @@ export function WreckfestLeaderboard() {
 
   if (isFreeRoam) {
     return (
-      <div className="absolute top-4 left-[144px] md:left-[150px] z-20 flex flex-col items-start select-none pointer-events-none font-sans">
+      <div className="wf-leaderboard absolute top-4 left-[144px] md:left-[150px] z-20 flex flex-col items-start select-none pointer-events-none font-sans">
         <span className="text-[10px] font-mono font-bold tracking-widest text-[#c8ff2e] uppercase leading-tight drop-shadow">
           MAP
         </span>
@@ -63,7 +63,7 @@ export function WreckfestLeaderboard() {
   }
 
   return (
-    <div className="absolute top-4 left-[144px] md:left-[150px] z-20 flex flex-col items-start select-none pointer-events-none font-sans">
+    <div className="wf-leaderboard absolute top-4 left-[144px] md:left-[150px] z-20 flex flex-col items-start select-none pointer-events-none font-sans">
       {/* Header Label: "POSITION" */}
       <span className="text-[10px] font-mono font-bold tracking-widest text-white/75 uppercase leading-tight drop-shadow">
         POSITION

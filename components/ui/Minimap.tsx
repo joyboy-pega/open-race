@@ -158,7 +158,7 @@ export function Minimap() {
   });
 
   return (
-    <div className="absolute top-4 left-5 z-20 flex flex-col items-center select-none pointer-events-none font-sans">
+    <div className="wf-minimap absolute top-4 left-5 z-20 flex flex-col items-center select-none pointer-events-none font-sans">
       {/* Zoomed GPS Radar - 100% Transparent, Pure Crisp Vectors (Zero Black Glow) */}
       <div className="w-[132px] h-[164px] relative flex items-center justify-center bg-transparent">
         {/* Canvas Radar View */}

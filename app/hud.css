@@ -1436,3 +1436,58 @@
     transform-origin: left bottom;
   }
 }
+
+/* Mobile HUD display scaling (keep touch controls size unchanged) */
+@media (max-width: 900px), (max-height: 520px) {
+  .wf-speedo {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    transform: scale(0.68);
+    transform-origin: top right;
+  }
+  .wf-laptimer {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(104px, calc(env(safe-area-inset-right) + 94px));
+    transform: scale(0.68);
+    transform-origin: top right;
+  }
+  .wf-minimap {
+    top: max(54px, calc(env(safe-area-inset-top) + 42px));
+    left: max(10px, env(safe-area-inset-left));
+    transform: scale(0.62);
+    transform-origin: top left;
+  }
+  .wf-leaderboard {
+    top: max(8px, env(safe-area-inset-top));
+    left: max(96px, calc(env(safe-area-inset-left) + 84px));
+    transform: scale(0.68);
+    transform-origin: top left;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .wf-speedo {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    transform: scale(0.58);
+    transform-origin: top right;
+  }
+  .wf-laptimer {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(88px, calc(env(safe-area-inset-right) + 80px));
+    transform: scale(0.56);
+    transform-origin: top right;
+  }
+  .wf-minimap {
+    top: max(54px, calc(env(safe-area-inset-top) + 42px));
+    left: max(8px, env(safe-area-inset-left));
+    transform: scale(0.54);
+    transform-origin: top left;
+  }
+  .wf-leaderboard {
+    top: max(8px, env(safe-area-inset-top));
+    left: max(82px, calc(env(safe-area-inset-left) + 74px));
+    transform: scale(0.54);
+    transform-origin: top left;
+  }
+}

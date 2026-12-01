@@ -45,7 +45,7 @@ export function WreckfestLapTimer() {
   });
 
   return (
-    <div className="absolute top-4 right-[148px] md:right-[154px] z-20 flex flex-col items-end select-none pointer-events-none font-sans">
+    <div className="wf-laptimer absolute top-4 right-[148px] md:right-[154px] z-20 flex flex-col items-end select-none pointer-events-none font-sans">
       {/* Top Header Row with Pause Button */}
       <div className="flex items-center gap-2.5">
         {isFreeRoam ? (

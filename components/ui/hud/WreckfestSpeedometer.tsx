@@ -61,7 +61,7 @@ export function WreckfestSpeedometer() {
   });
 
   return (
-    <div className="absolute top-4 right-5 z-20 flex flex-col items-center select-none pointer-events-none font-sans">
+    <div className="wf-speedo absolute top-4 right-5 z-20 flex flex-col items-center select-none pointer-events-none font-sans">
       {/* Compact Circular Tachometer & Speedometer */}
       <div className="relative w-32 h-32 flex items-center justify-center">
         {/* SVG Tachometer Arc */}
