@@ -90,11 +90,14 @@ export function MultiplayerLobby({ onStartRace, onBack }: MultiplayerLobbyProps)
     }
   }, []);
 
+  const onStartRaceRef = React.useRef(onStartRace);
+  onStartRaceRef.current = onStartRace;
+
   useEffect(() => {
     const unsub = room.subscribe({
       onStateChange: (state) => {
         if (state === 'countdown' || state === 'racing') {
-          onStartRace(room.settings, room.players, room.role === 'host');
+          onStartRaceRef.current(room.settings, room.players, room.role === 'host');
         }
       },
       onPlayersChange: (newPlayers) => setPlayers(newPlayers),
@@ -106,7 +109,7 @@ export function MultiplayerLobby({ onStartRace, onBack }: MultiplayerLobbyProps)
         room.close();
       }
     };
-  }, [onStartRace]);
+  }, []);
 
   const handleCreate = () => {
     const code = Math.random().toString(36).substring(2, 8).toUpperCase();

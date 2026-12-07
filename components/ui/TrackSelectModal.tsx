@@ -107,7 +107,11 @@ export function TrackSelectModal({
     const isOpen = id === 'open';
     setSettings({
       trackId: id,
-      ...(isOpen ? { mode: 'freeroam', aiCount: 0 } : {}),
+      ...(isOpen
+        ? { mode: 'freeroam', aiCount: 0 }
+        : settings.mode === 'freeroam'
+        ? { mode: 'race', aiCount: settings.aiCount > 0 ? settings.aiCount : 9 }
+        : {}),
     });
   };
 

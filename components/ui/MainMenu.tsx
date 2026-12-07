@@ -107,8 +107,15 @@ export function MainMenu() {
   const selectNav = (nav: MainMenuSection) => {
     playUiNav();
     setActiveNav(nav);
+    const nonOpenTrack = s.trackId === 'open' ? 'buddh' : s.trackId;
     if (nav === 'arcade') {
-      set({ mode: 'race', totalLaps: 3, drivingModel: 'casual' });
+      set({
+        mode: 'race',
+        trackId: nonOpenTrack,
+        aiCount: s.aiCount > 0 ? s.aiCount : 9,
+        totalLaps: s.totalLaps > 0 ? s.totalLaps : 3,
+        drivingModel: 'casual',
+      });
       setDrawerOpen(false);
       setTrackModalOpen(true);
     } else if (nav === 'freeroam') {
@@ -118,11 +125,11 @@ export function MainMenu() {
       playUiConfirm();
       router.push('/game');
     } else if (nav === 'timetrial') {
-      set({ mode: 'timetrial' });
+      set({ mode: 'timetrial', trackId: nonOpenTrack });
       setDrawerOpen(false);
       setTrackModalOpen(true);
     } else if (nav === 'practice') {
-      set({ mode: 'practice' });
+      set({ mode: 'practice', trackId: nonOpenTrack });
       setDrawerOpen(false);
       setTrackModalOpen(true);
     } else if (nav === 'online') {
